@@ -1,0 +1,482 @@
+/* ==========================================================================
+   TAARAA Shared Cityscape Background Component
+   Reusable across:
+   - TAARAA Beta Dashboard (templates/beta_dashboard.html)
+   - TAARAA Beta Sign In Modal (templates/index.html, work.html, contact.html)
+   - TAARAA OS & TAARAA DIY Sign In / Register pages (copy image + CSS)
+
+   Usage:
+   1. Full page:  <body class="taaraa-cityscape-bg">
+   2. Modal/Box:  <div class="taaraa-cityscape-bg taaraa-cityscape-bg--contained">
+   ========================================================================== */
+
+:root {
+  --taaraa-cityscape-image: url('/static/images/taaraa-cityscape-bg.jpg');
+  --taaraa-sky-base: #f8fbff;
+}
+
+.taaraa-cityscape-bg {
+  position: relative;
+  background-color: var(--taaraa-sky-base);
+  background-image: none;
+  isolation: isolate;
+}
+
+/* Layer 1: Clean panoramic cityscape artwork */
+.taaraa-cityscape-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--taaraa-sky-base);
+  background-image: var(--taaraa-cityscape-image);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+  transform: translateZ(0);
+}
+
+/* Layer 2: Soft white & pale-blue atmospheric mist fade */
+.taaraa-cityscape-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(247, 250, 255, 0.42) 24%,
+      rgba(255, 255, 255, 0.14) 50%,
+      rgba(248, 251, 255, 0.18) 76%,
+      rgba(255, 255, 255, 0.88) 100%
+    ),
+    radial-gradient(
+      ellipse 56% 52% at 50% 48%,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(255, 255, 255, 0.16) 58%,
+      rgba(255, 255, 255, 0) 100%
+    );
+}
+
+/* Contained variant for modals or scoped auth containers */
+.taaraa-cityscape-bg--contained {
+  overflow: hidden;
+}
+
+.taaraa-cityscape-bg--contained::before,
+.taaraa-cityscape-bg--contained::after {
+  position: absolute;
+}
+
+/* Modal-specific polish when applied to #betaLoginModal */
+#betaLoginModal.taaraa-cityscape-bg {
+  background-color: var(--taaraa-sky-base);
+}
+
+#betaLoginModal.taaraa-cityscape-bg > .taaraa-auth-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Shared Sleek Auth Card (matches TAARAA DIY / OS sign-in box style) ── */
+
+.taaraa-auth-shell {
+  width: 100%;
+  max-width: 428px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: taaraaAuthEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes taaraaAuthEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.taaraa-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  user-select: none;
+}
+
+.taaraa-auth-brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow: 0 8px 22px rgba(10, 34, 64, 0.1);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.taaraa-auth-brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.taaraa-auth-brand-name {
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: "Inter", "Roboto", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #042246;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.taaraa-auth-brand-name sup {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #334e6f;
+  margin-left: 3px;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+.taaraa-auth-card {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 224, 236, 0.92);
+  border-radius: 18px;
+  padding: 38px 36px 36px;
+  box-shadow:
+    0 24px 64px rgba(10, 34, 64, 0.09),
+    0 6px 18px rgba(10, 34, 64, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  box-sizing: border-box;
+  font-family: "Inter", "Roboto", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.taaraa-auth-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 1px;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.taaraa-auth-close:hover {
+  background: #eef2f7;
+  border-color: #cbd5e1;
+  color: #06284f;
+  transform: scale(1.05);
+}
+
+.taaraa-auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.taaraa-auth-title {
+  margin: 0 0 10px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0a1f3d;
+  line-height: 1.15;
+}
+
+.taaraa-auth-subtitle {
+  margin: 0 auto;
+  max-width: 280px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #64748b;
+  text-wrap: balance;
+}
+
+.taaraa-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.taaraa-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+}
+
+.taaraa-auth-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.taaraa-auth-input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.taaraa-auth-input::placeholder {
+  color: #94a3b8;
+}
+
+.taaraa-auth-input:hover {
+  border-color: #9fb0c4;
+}
+
+.taaraa-auth-input:focus,
+.taaraa-auth-input:focus-visible {
+  outline: none;
+  border-color: #06284f;
+  box-shadow: 0 0 0 3px rgba(6, 40, 79, 0.1);
+  background: #ffffff;
+}
+
+/* Split password input with bordered right eye toggle (matches reference image 2) */
+.taaraa-auth-password-wrap {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 44px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.taaraa-auth-password-wrap:hover {
+  border-color: #9fb0c4;
+}
+
+.taaraa-auth-password-wrap:focus-within {
+  border-color: #06284f;
+  box-shadow: 0 0 0 3px rgba(6, 40, 79, 0.08);
+}
+
+.taaraa-auth-password-wrap .taaraa-auth-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.taaraa-auth-password-wrap .taaraa-auth-input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.taaraa-auth-eye-btn {
+  width: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-left: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.taaraa-auth-eye-btn:hover {
+  background: #f8fafc;
+  color: #06284f;
+}
+
+.taaraa-auth-error {
+  display: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 9px 12px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.taaraa-auth-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 8px;
+  background: #042a54;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(4, 42, 84, 0.18);
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.taaraa-auth-submit:hover {
+  background: #073a73;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(4, 42, 84, 0.24);
+}
+
+.taaraa-auth-submit:active {
+  background: #021f40;
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(4, 42, 84, 0.18);
+}
+
+.taaraa-auth-submit svg {
+  transition: transform 0.18s ease;
+}
+
+.taaraa-auth-submit:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 480px) {
+  .taaraa-auth-shell {
+    gap: 16px;
+  }
+
+  .taaraa-auth-brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .taaraa-auth-brand-name {
+    font-size: 23px;
+  }
+
+  .taaraa-auth-card {
+    padding: 30px 22px 26px;
+    border-radius: 16px;
+  }
+
+  .taaraa-auth-title {
+    font-size: 23px;
+  }
+}
+
+/* ── Responsive Tuning ─────────────────────────────────────────────────── */
+
+/* Ultra-wide desktop */
+@media (min-width: 1800px) {
+  .taaraa-cityscape-bg::before {
+    background-position: center 88%;
+  }
+}
+
+/* Laptop / standard desktop */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .taaraa-cityscape-bg::before {
+    background-position: center bottom;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .taaraa-cityscape-bg::before {
+    background-position: 50% bottom;
+  }
+
+  .taaraa-cityscape-bg::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(247, 250, 255, 0.48) 28%,
+        rgba(255, 255, 255, 0.22) 56%,
+        rgba(248, 251, 255, 0.24) 78%,
+        rgba(255, 255, 255, 0.90) 100%
+      ),
+      radial-gradient(
+        ellipse 72% 56% at 50% 48%,
+        rgba(255, 255, 255, 0.50) 0%,
+        rgba(255, 255, 255, 0.14) 64%,
+        rgba(255, 255, 255, 0) 100%
+      );
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 640px) and (orientation: portrait) {
+  .taaraa-cityscape-bg::before {
+    background-size: auto 74%;
+    background-position: center bottom;
+  }
+
+  .taaraa-cityscape-bg::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(248, 251, 255, 0.72) 28%,
+        rgba(255, 255, 255, 0.28) 54%,
+        rgba(248, 251, 255, 0.22) 80%,
+        rgba(255, 255, 255, 0.88) 100%
+      );
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 900px) and (orientation: landscape) {
+  .taaraa-cityscape-bg::before {
+    background-size: cover;
+    background-position: center bottom;
+  }
+}
